@@ -2,6 +2,7 @@ from mininet.net import Mininet
 from mininet.node import OVSSwitch, RemoteController
 from mininet.link import TCLink
 from mininet.cli import CLI
+import subprocess
 import json
 import re
 from pathlib import Path
@@ -16,9 +17,11 @@ class ModularMininet(Mininet):
         super().__init__(*args, **kwargs)
         self.switch_obj_dpid = {}
         self.mac_to_host = {}
+        self.flows = {}
 
     def start(self):
         super().start()
+        self._running = True
         self._running = True
 
     def stop(self):
@@ -45,6 +48,21 @@ class ModularMininet(Mininet):
                         switch.vsctl("set", "Interface", interface.name,
                                      f"ofport_request={switch.ports[interface]}")
         return link
+    
+    @staticmethod
+    def flow_to_rule(flow):
+        parts = [
+            f"table={flow['table_id']}",
+            f"priority={flow['priority']}",
+            f"idle_timeout={flow['idle_timeout']}",
+            f"hard_timeout={flow['hard_timeout']}",
+        ]
+        for key, value in flow["match"].items():
+            parts.append(f"{key}={value}")
+
+        actions = ",".join(flow["actions"]).lower() or "drop"
+        parts.append(f"actions={actions}") 
+        return ",".join(parts)
 
     def delLink(self, link):
         if link not in self.links:
@@ -150,6 +168,17 @@ class ModularMininet(Mininet):
             host.configDefault()
         return host
 
+    def sync_flows(self, flows):
+        for dpid, switch_flows in flows.items():
+            name = self.switch_obj_dpid.get(dpid)
+            if name is None:
+                continue
+            rules = "".join(flow_to_rule(flow) + "\n" for flow in switch_flows)
+            subprocess.run(
+                ["ovs-ofctl", "-O", "OpenFlow13", "replace-flows", name, "-"],
+                input=rules, text=True,
+            )
+
     def modify(self, changes: dict) -> bool:
         """Apply a verbose DeepDiff using the link-comparison settings in diff.py."""
         additions = {"switches": {}, "hosts": {}}
@@ -189,6 +218,7 @@ def build(struct: dict) -> ModularMininet:
         net._add_topology_link(link)
     for mac, metadata in struct["hosts"].items():
         net._add_topology_host(mac, metadata)
+    net.flows = struct.get("flows", {})
     return net
 
 
@@ -204,7 +234,6 @@ def main():
         CLI(net)
     finally:
         net.stop()
-
 
 
 if __name__ == "__main__":
