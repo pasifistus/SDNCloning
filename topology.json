@@ -1,5 +1,5 @@
 {
-    "timestamp": "2026-12-02T12:20:14",
+    "timestamp": "2026-12-02T12:21:30",
     "switches": {
         "0000000000000001": {
             "ports": [
@@ -1407,80 +1407,80 @@
     "traffic": {
         "0000000000000001": {
             "00000001": {
-                "rx_bytes_per_s": 66,
-                "tx_bytes_per_s": 66,
+                "rx_bytes_per_s": 72,
+                "tx_bytes_per_s": 103,
                 "rx_packets_per_s": 1,
-                "tx_packets_per_s": 1
+                "tx_packets_per_s": 2
             },
             "00000002": {
-                "rx_bytes_per_s": 66,
-                "tx_bytes_per_s": 66,
+                "rx_bytes_per_s": 85,
+                "tx_bytes_per_s": 85,
                 "rx_packets_per_s": 1,
                 "tx_packets_per_s": 1
             },
             "00000003": {
-                "rx_bytes_per_s": 66,
-                "tx_bytes_per_s": 66,
+                "rx_bytes_per_s": 78,
+                "tx_bytes_per_s": 91,
                 "rx_packets_per_s": 1,
                 "tx_packets_per_s": 1
             }
         },
         "0000000000000002": {
             "00000001": {
-                "rx_bytes_per_s": 66,
-                "tx_bytes_per_s": 66,
-                "rx_packets_per_s": 1,
+                "rx_bytes_per_s": 97,
+                "tx_bytes_per_s": 72,
+                "rx_packets_per_s": 2,
                 "tx_packets_per_s": 1
             },
             "00000002": {
                 "rx_bytes_per_s": 0,
-                "tx_bytes_per_s": 66,
+                "tx_bytes_per_s": 104,
                 "rx_packets_per_s": 0,
-                "tx_packets_per_s": 1
+                "tx_packets_per_s": 2
             },
             "00000003": {
                 "rx_bytes_per_s": 0,
-                "tx_bytes_per_s": 66,
+                "tx_bytes_per_s": 97,
                 "rx_packets_per_s": 0,
-                "tx_packets_per_s": 1
+                "tx_packets_per_s": 2
             }
         },
         "0000000000000003": {
             "00000001": {
-                "rx_bytes_per_s": 66,
-                "tx_bytes_per_s": 66,
+                "rx_bytes_per_s": 85,
+                "tx_bytes_per_s": 85,
                 "rx_packets_per_s": 1,
                 "tx_packets_per_s": 1
             },
             "00000002": {
-                "rx_bytes_per_s": 0,
-                "tx_bytes_per_s": 66,
+                "rx_bytes_per_s": 6,
+                "tx_bytes_per_s": 97,
                 "rx_packets_per_s": 0,
-                "tx_packets_per_s": 1
+                "tx_packets_per_s": 2
             },
             "00000003": {
-                "rx_bytes_per_s": 0,
-                "tx_bytes_per_s": 66,
+                "rx_bytes_per_s": 6,
+                "tx_bytes_per_s": 97,
                 "rx_packets_per_s": 0,
-                "tx_packets_per_s": 1
+                "tx_packets_per_s": 2
             }
         },
         "0000000000000004": {
             "00000001": {
-                "rx_bytes_per_s": 66,
-                "tx_bytes_per_s": 66,
+                "rx_bytes_per_s": 91,
+                "tx_bytes_per_s": 78,
                 "rx_packets_per_s": 1,
                 "tx_packets_per_s": 1
             },
             "00000002": {
                 "rx_bytes_per_s": 0,
-                "tx_bytes_per_s": 66,
+                "tx_bytes_per_s": 104,
                 "rx_packets_per_s": 0,
-                "tx_packets_per_s": 1
+                "tx_packets_per_s": 2
             },
             "00000003": {
-                "rx_bytes_per_s": 0,
-                "tx_bytes_per_s": 66,
+                "rx_bytes_per_s": 6,
+                "tx_bytes_per_s": 91,
                 "rx_packets_per_s": 0,
                 "tx_packets_per_s": 1
             }
