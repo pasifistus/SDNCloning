@@ -4,6 +4,7 @@ from io import StringIO
 import json
 from pathlib import Path
 import runpy
+import subprocess
 import unittest
 from unittest.mock import Mock, call, patch
 
@@ -115,15 +116,68 @@ def initialize_network(net, *args, **kwargs):
 class TopologyChangesTest(unittest.TestCase):
     def setUp(self):
         for name, replacement in (("__init__", initialize_network),
-                                  ("start", Mock()), ("stop", Mock())):
+                                  ("start", Mock()), ("stop", Mock()),
+                                  ("addController", Mock())):
             patcher = patch.object(Mininet, name, replacement)
             patcher.start()
             self.addCleanup(patcher.stop)
+        patcher = patch("net_struct.subprocess.Popen")
+        self.popen = patcher.start()
+        self.addCleanup(patcher.stop)
+        self.ryu_process = self.popen.return_value
+        self.ryu_process.poll.return_value = None
+        patcher = patch("net_struct.subprocess.run")
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.old = {
             "switches": {dpid(i): {"ports": []} for i in (1, 2, 3)},
             "links": [],
             "hosts": {},
         }
+
+    def test_controller_output_is_suppressed_and_process_is_stopped(self):
+        net = build(self.old)
+        self.assertIs(net.ryu_process, self.ryu_process)
+        for stream in ("stdin", "stdout", "stderr"):
+            self.assertEqual(self.popen.call_args.kwargs[stream], subprocess.DEVNULL)
+        net.stop()
+        self.ryu_process.terminate.assert_called_once_with()
+        self.ryu_process.wait.assert_called_once_with(timeout=5)
+        self.assertIsNone(net.ryu_process)
+        net.stop()
+        self.ryu_process.terminate.assert_called_once_with()
+
+    def test_controller_is_killed_if_shutdown_times_out(self):
+        net = build(self.old)
+        self.ryu_process.wait.side_effect = [
+            subprocess.TimeoutExpired("ryu-manager", 5), 0,
+        ]
+        net.stop()
+        self.ryu_process.kill.assert_called_once_with()
+        self.assertEqual(self.ryu_process.wait.call_args_list, [call(timeout=5), call()])
+        self.assertIsNone(net.ryu_process)
+
+    def test_controller_is_reaped_if_already_exited(self):
+        net = build(self.old)
+        self.ryu_process.poll.return_value = 1
+        net.stop()
+        self.ryu_process.terminate.assert_not_called()
+        self.ryu_process.wait.assert_called_once_with(timeout=5)
+
+    def test_controller_stops_even_when_network_cleanup_fails(self):
+        net = build(self.old)
+        with patch.object(Mininet, "stop", side_effect=RuntimeError("cleanup failed")):
+            with self.assertRaisesRegex(RuntimeError, "cleanup failed"):
+                net.stop()
+        self.ryu_process.terminate.assert_called_once_with()
+        self.assertIsNone(net.ryu_process)
+
+    def test_failed_build_stops_controller(self):
+        self.old["links"] = [link(1, 10, 4, 11)]
+        with self.assertRaisesRegex(ValueError, "Unknown switch DPID"):
+            build(self.old)
+        self.ryu_process.terminate.assert_called_once_with()
+        self.ryu_process.wait.assert_called_once_with(timeout=5)
 
     def test_build_preserves_input_and_normalizes_host_ips(self):
         self.old["links"] = [link(1, 10, 2, 11)]

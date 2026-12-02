@@ -25,17 +25,26 @@ def copy(mininet : ModularMininet, oldtopo : dict):
 def main():
     oldtopo = fetch_state()
     mininet = build(oldtopo)
-    mininet.start()
-    
-    worker = Process(
-        target=copy,
-        args=(mininet, oldtopo)
-    )
-    worker.start()
-    try: 
+    worker = None
+    try:
+        mininet.start()
+        worker = Process(
+            target=copy,
+            args=(mininet, oldtopo)
+        )
+        worker.start()
         CLI(mininet)
-    except:
-        print("feil")
+    finally:
+        try:
+            if worker is not None and worker.pid is not None:
+                if worker.is_alive():
+                    worker.terminate()
+                worker.join(timeout=5)
+                if worker.is_alive():
+                    worker.kill()
+                    worker.join()
+        finally:
+            mininet.stop()
         
 if __name__ == "__main__":
     main()

@@ -7,6 +7,7 @@ import json
 import re
 from pathlib import Path
 from typing import Tuple
+import time
 #from deepdiff import DeepDiff
 
 URL = "http://127.0.0.1:8080/v1.0/topology/switches" 
@@ -18,6 +19,7 @@ class ModularMininet(Mininet):
         self.switch_obj_dpid = {}
         self.mac_to_host = {}
         self.flows = {}
+        self.ryu_process = None
 
     def start(self):
         super().start()
@@ -26,7 +28,18 @@ class ModularMininet(Mininet):
 
     def stop(self):
         self._running = False
-        super().stop()
+        try:
+            super().stop()
+        finally:
+            if self.ryu_process is not None:
+                if self.ryu_process.poll() is None:
+                    self.ryu_process.terminate()
+                try:
+                    self.ryu_process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    self.ryu_process.kill()
+                    self.ryu_process.wait()
+                self.ryu_process = None
 
     def addLink(self, node1, node2, port1=None, port2=None, cls=None, **params):
         node1 = self[node1] if isinstance(node1, str) else node1
@@ -174,9 +187,10 @@ class ModularMininet(Mininet):
             # if name is None:
             #     continue
             rules = "".join(self.flow_to_rule(flow) + "\n" for flow in switch_flow)
+            
             subprocess.run(
                 ["ovs-ofctl", "-O", "OpenFlow13", "replace-flows", switch.name, "-"],
-                input=rules, text=True,
+                input=rules, text=True, check=True
             )
 
     def modify(self, changes: dict) -> bool:
@@ -211,14 +225,27 @@ class ModularMininet(Mininet):
 
 def build(struct: dict) -> ModularMininet:
     net = ModularMininet(controller=RemoteController)
-
-    for dpid in struct["switches"]:
-        net._add_topology_switch(dpid)
-    for link in struct["links"]:
-        net._add_topology_link(link)
-    for mac, metadata in struct["hosts"].items():
-        net._add_topology_host(mac, metadata)
-    net.flows = struct.get("flows", {})
+    try:
+        net.ryu_process = subprocess.Popen(
+            ['ryu-manager', '--ofp-tcp-listen-port', '6654', '--wsapi-port', '8081',
+             "ryu.app.simple_switch_13", "ryu.app.ofctl_rest"],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+        time.sleep(10)
+        net.addController('c1', ip="127.0.0.1", port=6654)
+        for dpid in struct["switches"]:
+            net._add_topology_switch(dpid)
+        for link in struct["links"]:
+            net._add_topology_link(link)
+        for mac, metadata in struct["hosts"].items():
+            net._add_topology_host(mac, metadata)
+        net.flows = struct.get("flows", {})
+    except BaseException:
+        net.stop()
+        raise
     return net
 
 
@@ -229,7 +256,6 @@ def main():
 
     net = build(struct)
     try:
-        net.addController(controller=RemoteController)
         net.start()
         CLI(net)
     finally:
