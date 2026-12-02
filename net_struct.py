@@ -50,7 +50,7 @@ class ModularMininet(Mininet):
         return link
     
     @staticmethod
-    def flow_to_rule(flow):
+    def flow_to_rule(flow) -> str:
         parts = [
             f"table={flow['table_id']}",
             f"priority={flow['priority']}",
@@ -168,14 +168,14 @@ class ModularMininet(Mininet):
             host.configDefault()
         return host
 
-    def sync_flows(self, flows):
-        for dpid, switch_flows in flows.items():
-            name = self.switch_obj_dpid.get(dpid)
-            if name is None:
-                continue
-            rules = "".join(self.flow_to_rule(flow) + "\n" for flow in switch_flows)
+    def sync_flows(self, flows: dict):
+        for switch in self.switches:
+            switch_flow = flows.get(switch.dpid, [])
+            # if name is None:
+            #     continue
+            rules = "".join(self.flow_to_rule(flow) + "\n" for flow in switch_flow)
             subprocess.run(
-                ["ovs-ofctl", "-O", "OpenFlow13", "replace-flows", name, "-"],
+                ["ovs-ofctl", "-O", "OpenFlow13", "replace-flows", switch.name, "-"],
                 input=rules, text=True,
             )
 
