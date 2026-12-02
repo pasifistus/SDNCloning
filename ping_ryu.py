@@ -6,9 +6,10 @@ from datetime import datetime
 
 URL = "http://127.0.0.1:8080/v1.0/topology/"
 FLOW_URL = "http://127.0.0.1:8080/stats/flow/"
+PORT_URL = "http://127.0.0.1:8080/stats/port/"
 endpoints = ["switches", "links", "hosts"]
 state_json = "topology.json"
-
+last_counters = {} 
 
 if os.path.exists(state_json):
     with open(state_json) as f:
@@ -21,6 +22,7 @@ state.setdefault("switches", {})
 state.setdefault("links", [])
 state.setdefault("hosts", {})
 state.setdefault("flows", {})
+state.setdefault("traffic", {})
 
 
 def get_switches(data):
@@ -101,12 +103,41 @@ def get_flows():
         ]
     state["flows"] = flows
 
+def get_traffic():
+    traffic = {}
+    now = time.time()
+    for dpid in state["switches"]:
+        dpid_int = int(dpid, 16)
+        result = subprocess.run(
+            ["curl", "-s", f"{PORT_URL}{dpid_int}"], capture_output=True, text=True)
+        data = json.loads(result.stdout)
+        traffic[dpid] = {}
+        for port in data[str(dpid_int)]:
+            if port["port_no"] == "LOCAL":
+                continue
+            port_no = f"{port['port_no']:08x}" 
+            counters = [port["rx_bytes"], port["tx_bytes"],
+                        port["rx_packets"], port["tx_packets"]]
+            rates = [0, 0, 0, 0]
+            if (dpid, port_no) in last_counters:
+                old_time, old_counters = last_counters[(dpid, port_no)]
+                seconds = now - old_time
+                rates = [max(0, new - old) / seconds
+                         for new, old in zip(counters, old_counters)]
+            last_counters[(dpid, port_no)] = (now, counters)
+            traffic[dpid][port_no] = {
+                "rx_bytes_per_s": round(rates[0]),
+                "tx_bytes_per_s": round(rates[1]),
+                "rx_packets_per_s": round(rates[2]),
+                "tx_packets_per_s": round(rates[3]),
+            }
+    state["traffic"] = traffic
+
 
 def save_state():
     state["timestamp"] = datetime.now().isoformat(timespec="seconds")
     with open(state_json, "w") as f:
         json.dump(state, f, indent=4)
-    print(f"Saved {len(state['switches'])} switches to {state_json}")
 
 
 def get_info(endpoint):
@@ -114,8 +145,6 @@ def get_info(endpoint):
     result = subprocess.run(
         ["curl", "-s", url], capture_output=True, text=True)
     data = json.loads(result.stdout)
-    print(f"--- {endpoint} ---")
-    print(json.dumps(data, indent=4))
     if endpoint == "switches":
         get_switches(data)
     if endpoint == "links":
@@ -134,6 +163,10 @@ def fetch_state() -> dict:
         get_flows()
     except Exception as e:
         print("Fetching flows: FAILED", e)
+    try:
+        get_traffic()
+    except Exception as e:
+        print("Fetching traffic: FAILED", e)
     save_state()
     return state
 
