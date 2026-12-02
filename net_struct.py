@@ -22,7 +22,7 @@ class ModularMininet(Mininet):
     def start(self):
         super().start()
         self._running = True
-        self._running = True
+        self.sync_flows(self.flows)
 
     def stop(self):
         self._running = False
@@ -173,7 +173,7 @@ class ModularMininet(Mininet):
             name = self.switch_obj_dpid.get(dpid)
             if name is None:
                 continue
-            rules = "".join(flow_to_rule(flow) + "\n" for flow in switch_flows)
+            rules = "".join(self.flow_to_rule(flow) + "\n" for flow in switch_flows)
             subprocess.run(
                 ["ovs-ofctl", "-O", "OpenFlow13", "replace-flows", name, "-"],
                 input=rules, text=True,

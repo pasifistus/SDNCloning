@@ -19,7 +19,7 @@ def copy(mininet : ModularMininet, oldtopo : dict):
                 ignore_order_func=lambda level: level.path() == "root['links']",
             )
             mininet.modify(diff)
-            mininet.sync_flows
+            mininet.sync_flows(newtopo["flows"])            
             oldtopo = newtopo
 
 def main():
