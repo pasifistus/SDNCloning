@@ -1,22 +1,22 @@
 {
-    "timestamp": "2026-12-02T12:22:36",
+    "timestamp": "2026-12-05T15:01:39",
     "switches": {
         "0000000000000001": {
             "ports": [
                 {
                     "port_no": "00000001",
                     "name": "s1-eth1",
-                    "hw_addr": "4a:0e:4f:e9:53:67"
+                    "hw_addr": "ea:f0:ce:71:e5:32"
                 },
                 {
                     "port_no": "00000002",
                     "name": "s1-eth2",
-                    "hw_addr": "42:d8:ae:25:e2:d9"
+                    "hw_addr": "32:01:e7:0a:5d:32"
                 },
                 {
                     "port_no": "00000003",
                     "name": "s1-eth3",
-                    "hw_addr": "6a:8f:66:29:1b:ed"
+                    "hw_addr": "a6:59:61:40:7a:35"
                 }
             ]
         },
@@ -25,17 +25,17 @@
                 {
                     "port_no": "00000001",
                     "name": "s2-eth1",
-                    "hw_addr": "5a:a2:13:76:4b:8b"
+                    "hw_addr": "de:89:c7:d5:72:50"
                 },
                 {
                     "port_no": "00000002",
                     "name": "s2-eth2",
-                    "hw_addr": "da:15:13:77:b1:c2"
+                    "hw_addr": "4a:60:75:33:9c:c3"
                 },
                 {
                     "port_no": "00000003",
                     "name": "s2-eth3",
-                    "hw_addr": "a6:eb:70:64:8c:dc"
+                    "hw_addr": "ee:d7:71:7b:fb:3b"
                 }
             ]
         },
@@ -44,17 +44,17 @@
                 {
                     "port_no": "00000001",
                     "name": "s3-eth1",
-                    "hw_addr": "2e:c3:68:fd:42:96"
+                    "hw_addr": "f2:0f:cb:24:87:7c"
                 },
                 {
                     "port_no": "00000002",
                     "name": "s3-eth2",
-                    "hw_addr": "a2:99:3c:f0:d4:43"
+                    "hw_addr": "f6:a0:24:64:ab:6d"
                 },
                 {
                     "port_no": "00000003",
                     "name": "s3-eth3",
-                    "hw_addr": "5e:70:e6:79:81:02"
+                    "hw_addr": "fe:19:a0:7b:e4:b2"
                 }
             ]
         },
@@ -63,17 +63,17 @@
                 {
                     "port_no": "00000001",
                     "name": "s4-eth1",
-                    "hw_addr": "8a:85:80:93:b0:04"
+                    "hw_addr": "3e:66:54:f2:0c:1e"
                 },
                 {
                     "port_no": "00000002",
                     "name": "s4-eth2",
-                    "hw_addr": "7e:a4:c4:6c:ab:9a"
+                    "hw_addr": "9e:13:41:9b:b9:f9"
                 },
                 {
                     "port_no": "00000003",
                     "name": "s4-eth3",
-                    "hw_addr": "42:0d:b8:9e:d5:4e"
+                    "hw_addr": "9e:48:8c:4f:ec:ea"
                 }
             ]
         }
@@ -83,13 +83,13 @@
             "src": {
                 "dpid": "0000000000000002",
                 "port_no": "00000001",
-                "hw_addr": "5a:a2:13:76:4b:8b",
+                "hw_addr": "de:89:c7:d5:72:50",
                 "name": "s2-eth1"
             },
             "dst": {
                 "dpid": "0000000000000001",
                 "port_no": "00000001",
-                "hw_addr": "4a:0e:4f:e9:53:67",
+                "hw_addr": "ea:f0:ce:71:e5:32",
                 "name": "s1-eth1"
             }
         },
@@ -97,13 +97,13 @@
             "src": {
                 "dpid": "0000000000000003",
                 "port_no": "00000001",
-                "hw_addr": "2e:c3:68:fd:42:96",
+                "hw_addr": "f2:0f:cb:24:87:7c",
                 "name": "s3-eth1"
             },
             "dst": {
                 "dpid": "0000000000000001",
                 "port_no": "00000002",
-                "hw_addr": "42:d8:ae:25:e2:d9",
+                "hw_addr": "32:01:e7:0a:5d:32",
                 "name": "s1-eth2"
             }
         },
@@ -111,102 +111,103 @@
             "src": {
                 "dpid": "0000000000000004",
                 "port_no": "00000001",
-                "hw_addr": "8a:85:80:93:b0:04",
+                "hw_addr": "3e:66:54:f2:0c:1e",
                 "name": "s4-eth1"
             },
             "dst": {
                 "dpid": "0000000000000001",
                 "port_no": "00000003",
-                "hw_addr": "6a:8f:66:29:1b:ed",
+                "hw_addr": "a6:59:61:40:7a:35",
                 "name": "s1-eth3"
             }
         }
     ],
     "hosts": {
-        "4a:07:7d:b5:36:80": {
+        "fa:51:cf:a6:eb:d7": {
+            "ipv4": [
+                "10.0.0.2"
+            ],
+            "ipv6": [
+                "::",
+                "fe80::f851:cfff:fea6:ebd7"
+            ],
+            "port": {
+                "dpid": "0000000000000002",
+                "port_no": "00000003",
+                "hw_addr": "ee:d7:71:7b:fb:3b",
+                "name": "s2-eth3"
+            }
+        },
+        "ce:4f:30:0a:bd:5b": {
             "ipv4": [
                 "10.0.0.1"
             ],
             "ipv6": [
                 "::",
-                "fe80::4807:7dff:feb5:3680"
+                "fe80::cc4f:30ff:fe0a:bd5b"
             ],
             "port": {
                 "dpid": "0000000000000002",
                 "port_no": "00000002",
-                "hw_addr": "da:15:13:77:b1:c2",
+                "hw_addr": "4a:60:75:33:9c:c3",
                 "name": "s2-eth2"
             }
         },
-        "4a:24:d8:c4:50:83": {
-            "ipv4": [
-                "10.0.0.2"
-            ],
-            "ipv6": [
-                "fe80::4824:d8ff:fec4:5083"
-            ],
-            "port": {
-                "dpid": "0000000000000002",
-                "port_no": "00000003",
-                "hw_addr": "a6:eb:70:64:8c:dc",
-                "name": "s2-eth3"
-            }
-        },
-        "8e:6c:29:b8:f4:6e": {
+        "f2:5e:e0:95:92:45": {
             "ipv4": [
                 "10.0.0.3"
             ],
             "ipv6": [
-                "fe80::8c6c:29ff:feb8:f46e"
+                "fe80::f05e:e0ff:fe95:9245"
             ],
             "port": {
                 "dpid": "0000000000000003",
                 "port_no": "00000002",
-                "hw_addr": "a2:99:3c:f0:d4:43",
+                "hw_addr": "f6:a0:24:64:ab:6d",
                 "name": "s3-eth2"
             }
         },
-        "26:b1:2f:99:0d:3f": {
-            "ipv4": [
-                "10.0.0.6"
-            ],
-            "ipv6": [
-                "::",
-                "fe80::24b1:2fff:fe99:d3f"
-            ],
-            "port": {
-                "dpid": "0000000000000004",
-                "port_no": "00000003",
-                "hw_addr": "42:0d:b8:9e:d5:4e",
-                "name": "s4-eth3"
-            }
-        },
-        "aa:d7:33:8b:f7:c8": {
-            "ipv4": [
-                "10.0.0.4"
-            ],
-            "ipv6": [
-                "fe80::a8d7:33ff:fe8b:f7c8"
-            ],
-            "port": {
-                "dpid": "0000000000000003",
-                "port_no": "00000003",
-                "hw_addr": "5e:70:e6:79:81:02",
-                "name": "s3-eth3"
-            }
-        },
-        "76:27:e1:4b:2e:43": {
+        "b6:e5:e7:48:d9:7b": {
             "ipv4": [
                 "10.0.0.5"
             ],
             "ipv6": [
-                "fe80::7427:e1ff:fe4b:2e43"
+                "::",
+                "fe80::b4e5:e7ff:fe48:d97b"
             ],
             "port": {
                 "dpid": "0000000000000004",
                 "port_no": "00000002",
-                "hw_addr": "7e:a4:c4:6c:ab:9a",
+                "hw_addr": "9e:13:41:9b:b9:f9",
                 "name": "s4-eth2"
+            }
+        },
+        "86:4a:50:91:7b:d3": {
+            "ipv4": [
+                "10.0.0.4"
+            ],
+            "ipv6": [
+                "fe80::844a:50ff:fe91:7bd3"
+            ],
+            "port": {
+                "dpid": "0000000000000003",
+                "port_no": "00000003",
+                "hw_addr": "fe:19:a0:7b:e4:b2",
+                "name": "s3-eth3"
+            }
+        },
+        "1e:12:05:ef:da:0f": {
+            "ipv4": [
+                "10.0.0.6"
+            ],
+            "ipv6": [
+                "fe80::1c12:5ff:feef:da0f"
+            ],
+            "port": {
+                "dpid": "0000000000000004",
+                "port_no": "00000003",
+                "hw_addr": "9e:48:8c:4f:ec:ea",
+                "name": "s4-eth3"
             }
         }
     },
@@ -230,8 +231,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "8e:6c:29:b8:f4:6e",
-                    "dl_dst": "4a:07:7d:b5:36:80"
+                    "dl_src": "f2:5e:e0:95:92:45",
+                    "dl_dst": "ce:4f:30:0a:bd:5b"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -244,8 +245,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:07:7d:b5:36:80",
-                    "dl_dst": "8e:6c:29:b8:f4:6e"
+                    "dl_src": "ce:4f:30:0a:bd:5b",
+                    "dl_dst": "f2:5e:e0:95:92:45"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -258,8 +259,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "aa:d7:33:8b:f7:c8",
-                    "dl_dst": "4a:07:7d:b5:36:80"
+                    "dl_src": "86:4a:50:91:7b:d3",
+                    "dl_dst": "ce:4f:30:0a:bd:5b"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -272,8 +273,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:07:7d:b5:36:80",
-                    "dl_dst": "aa:d7:33:8b:f7:c8"
+                    "dl_src": "ce:4f:30:0a:bd:5b",
+                    "dl_dst": "86:4a:50:91:7b:d3"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -286,8 +287,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "76:27:e1:4b:2e:43",
-                    "dl_dst": "4a:07:7d:b5:36:80"
+                    "dl_src": "b6:e5:e7:48:d9:7b",
+                    "dl_dst": "ce:4f:30:0a:bd:5b"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -300,8 +301,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:07:7d:b5:36:80",
-                    "dl_dst": "76:27:e1:4b:2e:43"
+                    "dl_src": "ce:4f:30:0a:bd:5b",
+                    "dl_dst": "b6:e5:e7:48:d9:7b"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -314,8 +315,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "26:b1:2f:99:0d:3f",
-                    "dl_dst": "4a:07:7d:b5:36:80"
+                    "dl_src": "1e:12:05:ef:da:0f",
+                    "dl_dst": "ce:4f:30:0a:bd:5b"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -328,8 +329,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:07:7d:b5:36:80",
-                    "dl_dst": "26:b1:2f:99:0d:3f"
+                    "dl_src": "ce:4f:30:0a:bd:5b",
+                    "dl_dst": "1e:12:05:ef:da:0f"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -342,8 +343,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "8e:6c:29:b8:f4:6e",
-                    "dl_dst": "4a:24:d8:c4:50:83"
+                    "dl_src": "f2:5e:e0:95:92:45",
+                    "dl_dst": "fa:51:cf:a6:eb:d7"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -356,8 +357,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:24:d8:c4:50:83",
-                    "dl_dst": "8e:6c:29:b8:f4:6e"
+                    "dl_src": "fa:51:cf:a6:eb:d7",
+                    "dl_dst": "f2:5e:e0:95:92:45"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -370,8 +371,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "aa:d7:33:8b:f7:c8",
-                    "dl_dst": "4a:24:d8:c4:50:83"
+                    "dl_src": "86:4a:50:91:7b:d3",
+                    "dl_dst": "fa:51:cf:a6:eb:d7"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -384,8 +385,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:24:d8:c4:50:83",
-                    "dl_dst": "aa:d7:33:8b:f7:c8"
+                    "dl_src": "fa:51:cf:a6:eb:d7",
+                    "dl_dst": "86:4a:50:91:7b:d3"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -398,8 +399,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "76:27:e1:4b:2e:43",
-                    "dl_dst": "4a:24:d8:c4:50:83"
+                    "dl_src": "b6:e5:e7:48:d9:7b",
+                    "dl_dst": "fa:51:cf:a6:eb:d7"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -412,8 +413,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:24:d8:c4:50:83",
-                    "dl_dst": "76:27:e1:4b:2e:43"
+                    "dl_src": "fa:51:cf:a6:eb:d7",
+                    "dl_dst": "b6:e5:e7:48:d9:7b"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -426,8 +427,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "26:b1:2f:99:0d:3f",
-                    "dl_dst": "4a:24:d8:c4:50:83"
+                    "dl_src": "1e:12:05:ef:da:0f",
+                    "dl_dst": "fa:51:cf:a6:eb:d7"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -440,8 +441,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:24:d8:c4:50:83",
-                    "dl_dst": "26:b1:2f:99:0d:3f"
+                    "dl_src": "fa:51:cf:a6:eb:d7",
+                    "dl_dst": "1e:12:05:ef:da:0f"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -454,8 +455,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "76:27:e1:4b:2e:43",
-                    "dl_dst": "8e:6c:29:b8:f4:6e"
+                    "dl_src": "b6:e5:e7:48:d9:7b",
+                    "dl_dst": "f2:5e:e0:95:92:45"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -468,8 +469,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "8e:6c:29:b8:f4:6e",
-                    "dl_dst": "76:27:e1:4b:2e:43"
+                    "dl_src": "f2:5e:e0:95:92:45",
+                    "dl_dst": "b6:e5:e7:48:d9:7b"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -482,8 +483,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "26:b1:2f:99:0d:3f",
-                    "dl_dst": "8e:6c:29:b8:f4:6e"
+                    "dl_src": "1e:12:05:ef:da:0f",
+                    "dl_dst": "f2:5e:e0:95:92:45"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -496,8 +497,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "8e:6c:29:b8:f4:6e",
-                    "dl_dst": "26:b1:2f:99:0d:3f"
+                    "dl_src": "f2:5e:e0:95:92:45",
+                    "dl_dst": "1e:12:05:ef:da:0f"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -510,8 +511,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "76:27:e1:4b:2e:43",
-                    "dl_dst": "aa:d7:33:8b:f7:c8"
+                    "dl_src": "b6:e5:e7:48:d9:7b",
+                    "dl_dst": "86:4a:50:91:7b:d3"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -524,8 +525,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "aa:d7:33:8b:f7:c8",
-                    "dl_dst": "76:27:e1:4b:2e:43"
+                    "dl_src": "86:4a:50:91:7b:d3",
+                    "dl_dst": "b6:e5:e7:48:d9:7b"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -538,8 +539,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "26:b1:2f:99:0d:3f",
-                    "dl_dst": "aa:d7:33:8b:f7:c8"
+                    "dl_src": "1e:12:05:ef:da:0f",
+                    "dl_dst": "86:4a:50:91:7b:d3"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -552,8 +553,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "aa:d7:33:8b:f7:c8",
-                    "dl_dst": "26:b1:2f:99:0d:3f"
+                    "dl_src": "86:4a:50:91:7b:d3",
+                    "dl_dst": "1e:12:05:ef:da:0f"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -591,8 +592,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "4a:24:d8:c4:50:83",
-                    "dl_dst": "4a:07:7d:b5:36:80"
+                    "dl_src": "fa:51:cf:a6:eb:d7",
+                    "dl_dst": "ce:4f:30:0a:bd:5b"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -605,8 +606,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "4a:07:7d:b5:36:80",
-                    "dl_dst": "4a:24:d8:c4:50:83"
+                    "dl_src": "ce:4f:30:0a:bd:5b",
+                    "dl_dst": "fa:51:cf:a6:eb:d7"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -619,8 +620,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "8e:6c:29:b8:f4:6e",
-                    "dl_dst": "4a:07:7d:b5:36:80"
+                    "dl_src": "f2:5e:e0:95:92:45",
+                    "dl_dst": "ce:4f:30:0a:bd:5b"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -633,8 +634,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "4a:07:7d:b5:36:80",
-                    "dl_dst": "8e:6c:29:b8:f4:6e"
+                    "dl_src": "ce:4f:30:0a:bd:5b",
+                    "dl_dst": "f2:5e:e0:95:92:45"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -647,8 +648,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "aa:d7:33:8b:f7:c8",
-                    "dl_dst": "4a:07:7d:b5:36:80"
+                    "dl_src": "86:4a:50:91:7b:d3",
+                    "dl_dst": "ce:4f:30:0a:bd:5b"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -661,8 +662,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "4a:07:7d:b5:36:80",
-                    "dl_dst": "aa:d7:33:8b:f7:c8"
+                    "dl_src": "ce:4f:30:0a:bd:5b",
+                    "dl_dst": "86:4a:50:91:7b:d3"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -675,8 +676,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "76:27:e1:4b:2e:43",
-                    "dl_dst": "4a:07:7d:b5:36:80"
+                    "dl_src": "b6:e5:e7:48:d9:7b",
+                    "dl_dst": "ce:4f:30:0a:bd:5b"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -689,8 +690,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "4a:07:7d:b5:36:80",
-                    "dl_dst": "76:27:e1:4b:2e:43"
+                    "dl_src": "ce:4f:30:0a:bd:5b",
+                    "dl_dst": "b6:e5:e7:48:d9:7b"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -703,8 +704,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "26:b1:2f:99:0d:3f",
-                    "dl_dst": "4a:07:7d:b5:36:80"
+                    "dl_src": "1e:12:05:ef:da:0f",
+                    "dl_dst": "ce:4f:30:0a:bd:5b"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -717,8 +718,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "4a:07:7d:b5:36:80",
-                    "dl_dst": "26:b1:2f:99:0d:3f"
+                    "dl_src": "ce:4f:30:0a:bd:5b",
+                    "dl_dst": "1e:12:05:ef:da:0f"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -731,36 +732,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "8e:6c:29:b8:f4:6e",
-                    "dl_dst": "4a:24:d8:c4:50:83"
-                },
-                "actions": [
-                    "OUTPUT:3"
-                ],
-                "idle_timeout": 0,
-                "hard_timeout": 0
-            },
-            {
-                "table_id": 0,
-                "priority": 1,
-                "match": {
-                    "in_port": 3,
-                    "dl_src": "4a:24:d8:c4:50:83",
-                    "dl_dst": "8e:6c:29:b8:f4:6e"
-                },
-                "actions": [
-                    "OUTPUT:1"
-                ],
-                "idle_timeout": 0,
-                "hard_timeout": 0
-            },
-            {
-                "table_id": 0,
-                "priority": 1,
-                "match": {
-                    "in_port": 1,
-                    "dl_src": "aa:d7:33:8b:f7:c8",
-                    "dl_dst": "4a:24:d8:c4:50:83"
+                    "dl_src": "f2:5e:e0:95:92:45",
+                    "dl_dst": "fa:51:cf:a6:eb:d7"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -773,8 +746,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "4a:24:d8:c4:50:83",
-                    "dl_dst": "aa:d7:33:8b:f7:c8"
+                    "dl_src": "fa:51:cf:a6:eb:d7",
+                    "dl_dst": "f2:5e:e0:95:92:45"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -787,8 +760,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "76:27:e1:4b:2e:43",
-                    "dl_dst": "4a:24:d8:c4:50:83"
+                    "dl_src": "86:4a:50:91:7b:d3",
+                    "dl_dst": "fa:51:cf:a6:eb:d7"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -801,8 +774,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "4a:24:d8:c4:50:83",
-                    "dl_dst": "76:27:e1:4b:2e:43"
+                    "dl_src": "fa:51:cf:a6:eb:d7",
+                    "dl_dst": "86:4a:50:91:7b:d3"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -815,8 +788,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "26:b1:2f:99:0d:3f",
-                    "dl_dst": "4a:24:d8:c4:50:83"
+                    "dl_src": "b6:e5:e7:48:d9:7b",
+                    "dl_dst": "fa:51:cf:a6:eb:d7"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -829,8 +802,36 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "4a:24:d8:c4:50:83",
-                    "dl_dst": "26:b1:2f:99:0d:3f"
+                    "dl_src": "fa:51:cf:a6:eb:d7",
+                    "dl_dst": "b6:e5:e7:48:d9:7b"
+                },
+                "actions": [
+                    "OUTPUT:1"
+                ],
+                "idle_timeout": 0,
+                "hard_timeout": 0
+            },
+            {
+                "table_id": 0,
+                "priority": 1,
+                "match": {
+                    "in_port": 1,
+                    "dl_src": "1e:12:05:ef:da:0f",
+                    "dl_dst": "fa:51:cf:a6:eb:d7"
+                },
+                "actions": [
+                    "OUTPUT:3"
+                ],
+                "idle_timeout": 0,
+                "hard_timeout": 0
+            },
+            {
+                "table_id": 0,
+                "priority": 1,
+                "match": {
+                    "in_port": 3,
+                    "dl_src": "fa:51:cf:a6:eb:d7",
+                    "dl_dst": "1e:12:05:ef:da:0f"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -868,8 +869,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "8e:6c:29:b8:f4:6e",
-                    "dl_dst": "4a:07:7d:b5:36:80"
+                    "dl_src": "f2:5e:e0:95:92:45",
+                    "dl_dst": "ce:4f:30:0a:bd:5b"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -882,8 +883,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:07:7d:b5:36:80",
-                    "dl_dst": "8e:6c:29:b8:f4:6e"
+                    "dl_src": "ce:4f:30:0a:bd:5b",
+                    "dl_dst": "f2:5e:e0:95:92:45"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -896,8 +897,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "aa:d7:33:8b:f7:c8",
-                    "dl_dst": "4a:07:7d:b5:36:80"
+                    "dl_src": "86:4a:50:91:7b:d3",
+                    "dl_dst": "ce:4f:30:0a:bd:5b"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -910,8 +911,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:07:7d:b5:36:80",
-                    "dl_dst": "aa:d7:33:8b:f7:c8"
+                    "dl_src": "ce:4f:30:0a:bd:5b",
+                    "dl_dst": "86:4a:50:91:7b:d3"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -924,8 +925,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "8e:6c:29:b8:f4:6e",
-                    "dl_dst": "4a:24:d8:c4:50:83"
+                    "dl_src": "f2:5e:e0:95:92:45",
+                    "dl_dst": "fa:51:cf:a6:eb:d7"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -938,8 +939,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:24:d8:c4:50:83",
-                    "dl_dst": "8e:6c:29:b8:f4:6e"
+                    "dl_src": "fa:51:cf:a6:eb:d7",
+                    "dl_dst": "f2:5e:e0:95:92:45"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -952,8 +953,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "aa:d7:33:8b:f7:c8",
-                    "dl_dst": "4a:24:d8:c4:50:83"
+                    "dl_src": "86:4a:50:91:7b:d3",
+                    "dl_dst": "fa:51:cf:a6:eb:d7"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -966,8 +967,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:24:d8:c4:50:83",
-                    "dl_dst": "aa:d7:33:8b:f7:c8"
+                    "dl_src": "fa:51:cf:a6:eb:d7",
+                    "dl_dst": "86:4a:50:91:7b:d3"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -980,36 +981,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "aa:d7:33:8b:f7:c8",
-                    "dl_dst": "8e:6c:29:b8:f4:6e"
-                },
-                "actions": [
-                    "OUTPUT:2"
-                ],
-                "idle_timeout": 0,
-                "hard_timeout": 0
-            },
-            {
-                "table_id": 0,
-                "priority": 1,
-                "match": {
-                    "in_port": 2,
-                    "dl_src": "8e:6c:29:b8:f4:6e",
-                    "dl_dst": "aa:d7:33:8b:f7:c8"
-                },
-                "actions": [
-                    "OUTPUT:3"
-                ],
-                "idle_timeout": 0,
-                "hard_timeout": 0
-            },
-            {
-                "table_id": 0,
-                "priority": 1,
-                "match": {
-                    "in_port": 1,
-                    "dl_src": "76:27:e1:4b:2e:43",
-                    "dl_dst": "8e:6c:29:b8:f4:6e"
+                    "dl_src": "86:4a:50:91:7b:d3",
+                    "dl_dst": "f2:5e:e0:95:92:45"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -1022,11 +995,11 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "8e:6c:29:b8:f4:6e",
-                    "dl_dst": "76:27:e1:4b:2e:43"
+                    "dl_src": "f2:5e:e0:95:92:45",
+                    "dl_dst": "86:4a:50:91:7b:d3"
                 },
                 "actions": [
-                    "OUTPUT:1"
+                    "OUTPUT:3"
                 ],
                 "idle_timeout": 0,
                 "hard_timeout": 0
@@ -1036,8 +1009,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "26:b1:2f:99:0d:3f",
-                    "dl_dst": "8e:6c:29:b8:f4:6e"
+                    "dl_src": "b6:e5:e7:48:d9:7b",
+                    "dl_dst": "f2:5e:e0:95:92:45"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -1050,8 +1023,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "8e:6c:29:b8:f4:6e",
-                    "dl_dst": "26:b1:2f:99:0d:3f"
+                    "dl_src": "f2:5e:e0:95:92:45",
+                    "dl_dst": "b6:e5:e7:48:d9:7b"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -1064,11 +1037,11 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "76:27:e1:4b:2e:43",
-                    "dl_dst": "aa:d7:33:8b:f7:c8"
+                    "dl_src": "1e:12:05:ef:da:0f",
+                    "dl_dst": "f2:5e:e0:95:92:45"
                 },
                 "actions": [
-                    "OUTPUT:3"
+                    "OUTPUT:2"
                 ],
                 "idle_timeout": 0,
                 "hard_timeout": 0
@@ -1077,9 +1050,9 @@
                 "table_id": 0,
                 "priority": 1,
                 "match": {
-                    "in_port": 3,
-                    "dl_src": "aa:d7:33:8b:f7:c8",
-                    "dl_dst": "76:27:e1:4b:2e:43"
+                    "in_port": 2,
+                    "dl_src": "f2:5e:e0:95:92:45",
+                    "dl_dst": "1e:12:05:ef:da:0f"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -1092,8 +1065,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "26:b1:2f:99:0d:3f",
-                    "dl_dst": "aa:d7:33:8b:f7:c8"
+                    "dl_src": "b6:e5:e7:48:d9:7b",
+                    "dl_dst": "86:4a:50:91:7b:d3"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -1106,8 +1079,36 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "aa:d7:33:8b:f7:c8",
-                    "dl_dst": "26:b1:2f:99:0d:3f"
+                    "dl_src": "86:4a:50:91:7b:d3",
+                    "dl_dst": "b6:e5:e7:48:d9:7b"
+                },
+                "actions": [
+                    "OUTPUT:1"
+                ],
+                "idle_timeout": 0,
+                "hard_timeout": 0
+            },
+            {
+                "table_id": 0,
+                "priority": 1,
+                "match": {
+                    "in_port": 1,
+                    "dl_src": "1e:12:05:ef:da:0f",
+                    "dl_dst": "86:4a:50:91:7b:d3"
+                },
+                "actions": [
+                    "OUTPUT:3"
+                ],
+                "idle_timeout": 0,
+                "hard_timeout": 0
+            },
+            {
+                "table_id": 0,
+                "priority": 1,
+                "match": {
+                    "in_port": 3,
+                    "dl_src": "86:4a:50:91:7b:d3",
+                    "dl_dst": "1e:12:05:ef:da:0f"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -1145,8 +1146,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "76:27:e1:4b:2e:43",
-                    "dl_dst": "4a:07:7d:b5:36:80"
+                    "dl_src": "b6:e5:e7:48:d9:7b",
+                    "dl_dst": "ce:4f:30:0a:bd:5b"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -1159,8 +1160,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:07:7d:b5:36:80",
-                    "dl_dst": "76:27:e1:4b:2e:43"
+                    "dl_src": "ce:4f:30:0a:bd:5b",
+                    "dl_dst": "b6:e5:e7:48:d9:7b"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -1173,8 +1174,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "26:b1:2f:99:0d:3f",
-                    "dl_dst": "4a:07:7d:b5:36:80"
+                    "dl_src": "1e:12:05:ef:da:0f",
+                    "dl_dst": "ce:4f:30:0a:bd:5b"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -1187,8 +1188,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:07:7d:b5:36:80",
-                    "dl_dst": "26:b1:2f:99:0d:3f"
+                    "dl_src": "ce:4f:30:0a:bd:5b",
+                    "dl_dst": "1e:12:05:ef:da:0f"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -1201,8 +1202,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "76:27:e1:4b:2e:43",
-                    "dl_dst": "4a:24:d8:c4:50:83"
+                    "dl_src": "b6:e5:e7:48:d9:7b",
+                    "dl_dst": "fa:51:cf:a6:eb:d7"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -1215,8 +1216,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:24:d8:c4:50:83",
-                    "dl_dst": "76:27:e1:4b:2e:43"
+                    "dl_src": "fa:51:cf:a6:eb:d7",
+                    "dl_dst": "b6:e5:e7:48:d9:7b"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -1229,8 +1230,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "26:b1:2f:99:0d:3f",
-                    "dl_dst": "4a:24:d8:c4:50:83"
+                    "dl_src": "1e:12:05:ef:da:0f",
+                    "dl_dst": "fa:51:cf:a6:eb:d7"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -1243,8 +1244,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "4a:24:d8:c4:50:83",
-                    "dl_dst": "26:b1:2f:99:0d:3f"
+                    "dl_src": "fa:51:cf:a6:eb:d7",
+                    "dl_dst": "1e:12:05:ef:da:0f"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -1257,8 +1258,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "76:27:e1:4b:2e:43",
-                    "dl_dst": "8e:6c:29:b8:f4:6e"
+                    "dl_src": "b6:e5:e7:48:d9:7b",
+                    "dl_dst": "f2:5e:e0:95:92:45"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -1271,8 +1272,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "8e:6c:29:b8:f4:6e",
-                    "dl_dst": "76:27:e1:4b:2e:43"
+                    "dl_src": "f2:5e:e0:95:92:45",
+                    "dl_dst": "b6:e5:e7:48:d9:7b"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -1285,8 +1286,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "26:b1:2f:99:0d:3f",
-                    "dl_dst": "8e:6c:29:b8:f4:6e"
+                    "dl_src": "1e:12:05:ef:da:0f",
+                    "dl_dst": "f2:5e:e0:95:92:45"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -1299,8 +1300,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "8e:6c:29:b8:f4:6e",
-                    "dl_dst": "26:b1:2f:99:0d:3f"
+                    "dl_src": "f2:5e:e0:95:92:45",
+                    "dl_dst": "1e:12:05:ef:da:0f"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -1313,8 +1314,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "76:27:e1:4b:2e:43",
-                    "dl_dst": "aa:d7:33:8b:f7:c8"
+                    "dl_src": "b6:e5:e7:48:d9:7b",
+                    "dl_dst": "86:4a:50:91:7b:d3"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -1327,8 +1328,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "aa:d7:33:8b:f7:c8",
-                    "dl_dst": "76:27:e1:4b:2e:43"
+                    "dl_src": "86:4a:50:91:7b:d3",
+                    "dl_dst": "b6:e5:e7:48:d9:7b"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -1341,8 +1342,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "26:b1:2f:99:0d:3f",
-                    "dl_dst": "aa:d7:33:8b:f7:c8"
+                    "dl_src": "1e:12:05:ef:da:0f",
+                    "dl_dst": "86:4a:50:91:7b:d3"
                 },
                 "actions": [
                     "OUTPUT:1"
@@ -1355,8 +1356,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 1,
-                    "dl_src": "aa:d7:33:8b:f7:c8",
-                    "dl_dst": "26:b1:2f:99:0d:3f"
+                    "dl_src": "86:4a:50:91:7b:d3",
+                    "dl_dst": "1e:12:05:ef:da:0f"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -1369,8 +1370,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 3,
-                    "dl_src": "26:b1:2f:99:0d:3f",
-                    "dl_dst": "76:27:e1:4b:2e:43"
+                    "dl_src": "1e:12:05:ef:da:0f",
+                    "dl_dst": "b6:e5:e7:48:d9:7b"
                 },
                 "actions": [
                     "OUTPUT:2"
@@ -1383,8 +1384,8 @@
                 "priority": 1,
                 "match": {
                     "in_port": 2,
-                    "dl_src": "76:27:e1:4b:2e:43",
-                    "dl_dst": "26:b1:2f:99:0d:3f"
+                    "dl_src": "b6:e5:e7:48:d9:7b",
+                    "dl_dst": "1e:12:05:ef:da:0f"
                 },
                 "actions": [
                     "OUTPUT:3"
@@ -1407,82 +1408,82 @@
     "traffic": {
         "0000000000000001": {
             "00000001": {
-                "rx_bytes_per_s": 67,
-                "tx_bytes_per_s": 67,
-                "rx_packets_per_s": 1,
-                "tx_packets_per_s": 1
+                "rx_bytes_per_s": 0,
+                "tx_bytes_per_s": 0,
+                "rx_packets_per_s": 0,
+                "tx_packets_per_s": 0
             },
             "00000002": {
-                "rx_bytes_per_s": 67,
-                "tx_bytes_per_s": 67,
-                "rx_packets_per_s": 1,
-                "tx_packets_per_s": 1
+                "rx_bytes_per_s": 0,
+                "tx_bytes_per_s": 0,
+                "rx_packets_per_s": 0,
+                "tx_packets_per_s": 0
             },
             "00000003": {
-                "rx_bytes_per_s": 67,
-                "tx_bytes_per_s": 61,
-                "rx_packets_per_s": 1,
-                "tx_packets_per_s": 1
+                "rx_bytes_per_s": 0,
+                "tx_bytes_per_s": 0,
+                "rx_packets_per_s": 0,
+                "tx_packets_per_s": 0
             }
         },
         "0000000000000002": {
             "00000001": {
-                "rx_bytes_per_s": 67,
-                "tx_bytes_per_s": 67,
-                "rx_packets_per_s": 1,
-                "tx_packets_per_s": 1
+                "rx_bytes_per_s": 0,
+                "tx_bytes_per_s": 0,
+                "rx_packets_per_s": 0,
+                "tx_packets_per_s": 0
             },
             "00000002": {
                 "rx_bytes_per_s": 0,
-                "tx_bytes_per_s": 67,
+                "tx_bytes_per_s": 0,
                 "rx_packets_per_s": 0,
-                "tx_packets_per_s": 1
+                "tx_packets_per_s": 0
             },
             "00000003": {
                 "rx_bytes_per_s": 0,
-                "tx_bytes_per_s": 61,
+                "tx_bytes_per_s": 0,
                 "rx_packets_per_s": 0,
-                "tx_packets_per_s": 1
+                "tx_packets_per_s": 0
             }
         },
         "0000000000000003": {
             "00000001": {
-                "rx_bytes_per_s": 67,
-                "tx_bytes_per_s": 67,
-                "rx_packets_per_s": 1,
-                "tx_packets_per_s": 1
+                "rx_bytes_per_s": 0,
+                "tx_bytes_per_s": 0,
+                "rx_packets_per_s": 0,
+                "tx_packets_per_s": 0
             },
             "00000002": {
                 "rx_bytes_per_s": 0,
-                "tx_bytes_per_s": 67,
+                "tx_bytes_per_s": 0,
                 "rx_packets_per_s": 0,
-                "tx_packets_per_s": 1
+                "tx_packets_per_s": 0
             },
             "00000003": {
                 "rx_bytes_per_s": 0,
-                "tx_bytes_per_s": 67,
+                "tx_bytes_per_s": 0,
                 "rx_packets_per_s": 0,
-                "tx_packets_per_s": 1
+                "tx_packets_per_s": 0
             }
         },
         "0000000000000004": {
             "00000001": {
-                "rx_bytes_per_s": 67,
-                "tx_bytes_per_s": 67,
-                "rx_packets_per_s": 1,
-                "tx_packets_per_s": 1
+                "rx_bytes_per_s": 0,
+                "tx_bytes_per_s": 0,
+                "rx_packets_per_s": 0,
+                "tx_packets_per_s": 0
             },
             "00000002": {
                 "rx_bytes_per_s": 0,
-                "tx_bytes_per_s": 67,
+                "tx_bytes_per_s": 0,
                 "rx_packets_per_s": 0,
-                "tx_packets_per_s": 1
+                "tx_packets_per_s": 0
             },
             "00000003": {
                 "rx_bytes_per_s": 0,
-                "tx_bytes_per_s": 67,
+                "tx_bytes_per_s": 0,
                 "rx_packets_per_s": 0,
-                "tx_packets_per_s": 1
+                "tx_packets_per_s": 0
             }
         }
     }

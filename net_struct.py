@@ -227,8 +227,8 @@ def build(struct: dict) -> ModularMininet:
     net = ModularMininet(controller=RemoteController)
     try:
         net.ryu_process = subprocess.Popen(
-            ['ryu-manager', '--ofp-tcp-listen-port', '6654', '--wsapi-port', '8081',
-             "ryu.app.simple_switch_13", "ryu.app.ofctl_rest"],
+            ['ryu-manager', '--observe-links', '--ofp-tcp-listen-port', '6654', '--wsapi-port', '8081',
+             "ryu.app.rest_topology", "ryu.app.simple_switch_13", "ryu.app.ofctl_rest"],
             stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,

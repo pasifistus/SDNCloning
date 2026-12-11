@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Physical Twin vs Digital Twin</title>
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+<style>
+  body { margin: 0; font-family: sans-serif; display: flex; height: 100vh; }
+  .twin { flex: 1; display: flex; flex-direction: column; border-right: 1px solid #ccc; min-width: 0; }
+  h2 { margin: 8px 12px; }
+  .status { margin: 0 12px; color: #c00; font-size: 13px; min-height: 16px; }
+  .graph { height: 55vh; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+  .flows { flex: 1; overflow: auto; padding: 0 12px; font-size: 12px; }
+  .flows h4 { margin: 10px 0 4px; }
+  .flows pre { margin: 0; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="twin"><h2>Physical Twin</h2><div class="status" id="physical-status"></div>
+  <div class="graph" id="physical-graph"></div><div class="flows" id="physical-flows"></div></div>
+<div class="twin"><h2>Digital Twin</h2><div class="status" id="digital-status"></div>
+  <div class="graph" id="digital-graph"></div><div class="flows" id="digital-flows"></div></div>
+<script>
+// Both twins use the same IDs (dpid / mac), so the digital twin copies the physical twin's node positions.
+function makeTwin(name, physics) {
+  const nodes = new vis.DataSet(), edges = new vis.DataSet();
+  const net = new vis.Network(document.getElementById(name + "-graph"), {nodes, edges},
+    {physics: physics ? {stabilization: false} : false, edges: {color: "#888", font: {size: 10}}});
+  return {name, nodes, edges, net};
+}
+const physical = makeTwin("physical", true);
+const digital = makeTwin("digital", false);
+
+const sw = dpid => "s" + parseInt(dpid, 16);
+const rate = r => r < 1000 ? r.toFixed(0) + " B/s" : (r / 1000).toFixed(1) + " kB/s";
+const port = p => p.dpid + ":" + p.port_no;
+
+function sync(set, items) {
+  const ids = new Set(items.map(i => i.id));
+  set.remove(set.getIds().filter(id => !ids.has(id)));
+  set.update(items);
+}
+
+function edge(id, from, to, r) {
+  return {id, from, to, label: rate(r), width: 1 + 2 * Math.log10(1 + r / 100)};
+}
+
+function show(twin, data, positions) {
+  document.getElementById(twin.name + "-status").textContent = data.error || "";
+  if (data.error) return;
+  const traffic = (dpid, port_no) => (data.traffic[dpid] || {})[port_no] || 0;
+
+  const nodes = data.switches.map(d => ({id: d, label: sw(d), shape: "box",
+    color: "#4a90d9", font: {color: "white"}}));
+  const edges = [];
+  for (const h of data.hosts) {
+    nodes.push({id: h.mac, label: h.ipv4[0] || h.mac, shape: "ellipse", color: "#f5a623"});
+    edges.push(edge("h" + h.mac, h.mac, h.port.dpid, traffic(h.port.dpid, h.port.port_no)));
+  }
+  const seen = new Set();
+  for (const l of data.links) {
+    const id = [port(l.src), port(l.dst)].sort().join("|");
+    if (seen.has(id)) continue;
+    seen.add(id);
+    edges.push(edge(id, l.src.dpid, l.dst.dpid, traffic(l.src.dpid, l.src.port_no)));
+  }
+  if (positions) for (const n of nodes) Object.assign(n, positions[n.id]);
+  sync(twin.nodes, nodes);
+  sync(twin.edges, edges);
+
+  const fmt = f => `prio=${f.priority} ` +
+    (Object.entries(f.match).map(([k, v]) => k + "=" + v).join(",") || "*") +
+    ` -> ${f.actions.join(",") || "drop"}   (${f.packet_count} pkts)`;
+  document.getElementById(twin.name + "-flows").innerHTML = Object.keys(data.flows).sort()
+    .map(d => `<h4>${sw(d)}</h4><pre>${data.flows[d].map(fmt).join("\n")}</pre>`).join("");
+}
+
+async function poll() {
+  try {
+    const state = await (await fetch("/state")).json();
+    show(physical, state.physical);
+    show(digital, state.digital, physical.net.getPositions());
+  } catch (e) {
+    document.getElementById("physical-status").textContent = "GUI server not reachable";
+  }
+  setTimeout(poll, 2000);
+}
+poll();
+</script>
+</body>
+</html>
