@@ -219,6 +219,16 @@ class ModularMininet(Mininet):
                 ["ovs-ofctl", "-O", "OpenFlow13", "replace-flows", switch.name, "-"],
                 input=rules, text=True, check=True
             )
+
+    def sync_host_links(self, hosts: dict):
+        for metadata in hosts.values():
+            port = metadata["port"]
+            switch = self.nameToNode.get(self.switch_obj_dpid.get(port["dpid"]))
+            interface = switch.intfs.get(int(port["port_no"], 16)) if switch else None
+            if interface is not None:
+                interface.ifconfig("up" if metadata["link_up"] else "down")
+
+                
     ##disect deepDiff dict and performed changed from it
     def modify(self, changes: dict) -> bool:
         #add hosts and switches that has been removed or added into dict's before applying the action laater

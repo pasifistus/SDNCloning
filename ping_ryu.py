@@ -7,6 +7,7 @@ from datetime import datetime
 URL = "http://127.0.0.1:8080/v1.0/topology/"
 FLOW_URL = "http://127.0.0.1:8080/stats/flow/"
 PORT_URL = "http://127.0.0.1:8080/stats/port/"
+PORTDESC_URL = "http://127.0.0.1:8080/stats/portdesc/"
 endpoints = ["switches", "links", "hosts"]
 state_json = "topology.json"
 last_counters = {} 
@@ -71,15 +72,33 @@ def get_links(data):
 
     state["links"] = links
 
+def get_down_ports():
+    down = set()
+    for dpid in state["switches"]:
+        dpid_int = int(dpid, 16)
+        result = subprocess.run(
+            ["curl", "-s", f"{PORTDESC_URL}{dpid_int}"], capture_output=True, text=True)
+        for port in json.loads(result.stdout)[str(dpid_int)]:
+            if port["port_no"] == "LOCAL":
+                continue
+            # bit 0 is PORT_DOWN in config and LINK_DOWN in state
+            if (port["config"] | port["state"]) & 1:
+                down.add((dpid, f"{port['port_no']:08x}"))
+    return down
+
+
 def get_hosts(data):
+    down_ports = get_down_ports()
     hosts = {}
     for host in data:
         if not host["ipv4"]:  # IP not known yet, or not a real host
             continue
+        port = port_info(host["port"])
         hosts[host["mac"]] = {
             "ipv4": host["ipv4"],
             "ipv6": host["ipv6"],
-            "port": port_info(host["port"]),
+            "port": port,
+            "link_up": (port["dpid"], port["port_no"]) not in down_ports,
         }
 
     state["hosts"] = hosts

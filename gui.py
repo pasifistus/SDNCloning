@@ -28,6 +28,12 @@ def port_rates(name, base, dpid):
     return rates
 
 
+def down_ports(base, dpid):
+    ports = get(f"{base}/stats/portdesc/{int(dpid, 16)}")[str(int(dpid, 16))]
+    return [f"{dpid}:{p['port_no']:08x}" for p in ports
+            if p["port_no"] != "LOCAL" and (p["config"] | p["state"]) & 1]
+
+
 def fetch_twin(name, base):
     try:
         switches = get(f"{base}/v1.0/topology/switches")
@@ -37,6 +43,7 @@ def fetch_twin(name, base):
             "hosts": get(f"{base}/v1.0/topology/hosts"),
             "traffic": {},
         }
+        state["down"] = [p for dpid in state["switches"] for p in down_ports(base, dpid)]
         for dpid in state["switches"]:
             state["traffic"][dpid] = port_rates(name, base, dpid)
         return state

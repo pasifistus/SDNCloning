@@ -54,7 +54,8 @@ function getNames() {
 
 function getLinks(data, names) {
   const links = new Map();
-  for (const h of data.hosts) if (names[h.mac]) links.set(h.mac, {from: h.port.dpid, to: h.mac, port: h.port});
+  for (const h of data.hosts) if (names[h.mac] && !(data.down || []).includes(port(h.port)))
+  links.set(h.mac, {from: h.port.dpid, to: h.mac, port: h.port});
   for (const l of data.links) {
     const [a, b] = [l.src, l.dst].sort((x, y) => port(x) < port(y) ? -1 : 1);
     links.set(port(a) + "|" + port(b), {from: a.dpid, to: b.dpid, port: a});
