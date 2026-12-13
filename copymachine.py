@@ -5,6 +5,8 @@ from threading import Event, Thread
 #from myfile import myfunction
 from mininet.cli import CLI
 
+
+# fethces changes in the net an applies them.
 def copy(mininet : ModularMininet, oldtopo : dict, stop : Event):
     while not stop.wait(5):
             newtopo = fetch_state()
@@ -23,11 +25,13 @@ def copy(mininet : ModularMininet, oldtopo : dict, stop : Event):
             oldtopo = newtopo
 
 def main():
+    #buld the simulation net
     oldtopo = fetch_state()
     mininet = build(oldtopo)
     stop = Event()
-    # A thread (not a Process) so the CLI sees the changes
-    worker = Thread(target=copy, args=(mininet, oldtopo, stop), daemon=True)    
+    # start a worker with on the copy function. "throwing" it in the background
+    worker = Thread(target=copy, args=(mininet, oldtopo, stop), daemon=True)
+    #start the CLI on mininet to interect with the twin  
     try:
         mininet.start()
         worker.start()
