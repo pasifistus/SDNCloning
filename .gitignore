@@ -21,6 +21,8 @@ dist/
 .coverage.*
 htmlcov/
 tests
+diff.py
+
 
 # Local editor and operating system files
 .vscode/
