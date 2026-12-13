@@ -167,11 +167,13 @@ class ModularMininet(Mininet):
         port = int(metadata["port"]["port_no"], 16)
         if port in switch.intfs:
             raise ValueError(f"Port {port} on {switch.name} is already in use")
-        index = len(self.hosts) + 1
-        while f"th{index}" in self.nameToNode:
-            index += 1
-        name = f"th{index}"
         ipv4 = metadata["ipv4"]
+        # Name from the IP (10.0.0.4 -> th4), so it matches h4 and the GUI
+        name = f"th{ipv4[0].split('.')[3]}" if ipv4 else None
+        index = len(self.hosts) + 1
+        while name is None or name in self.nameToNode:
+            name = f"th{index}"
+            index += 1
         host = self.addHost(name, ip=ipv4[0] if ipv4 else None, mac=mac)
         self.mac_to_host[mac] = name
         self.addLink(host, switch, port1=0, port2=port,

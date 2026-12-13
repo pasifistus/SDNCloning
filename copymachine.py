@@ -1,15 +1,12 @@
-import subprocess
-import time
 from net_struct import ModularMininet, build
 from ping_ryu import fetch_state
 from deepdiff import DeepDiff
-from multiprocessing import Process
+from threading import Event, Thread
 #from myfile import myfunction
 from mininet.cli import CLI
 
-def copy(mininet : ModularMininet, oldtopo : dict):
-    while True:
-            time.sleep(10)
+def copy(mininet : ModularMininet, oldtopo : dict, stop : Event):
+    while not stop.wait(5):
             newtopo = fetch_state()
             diff = DeepDiff(
                 oldtopo, newtopo,
@@ -19,33 +16,28 @@ def copy(mininet : ModularMininet, oldtopo : dict):
                 ignore_order_func=lambda level: level.path() == "root['links']",
             )
             mininet.modify(diff)
-            mininet.sync_flows(newtopo["flows"])            
+            mininet.sync_flows(newtopo["flows"]) 
+            for name in ("switches", "hosts", "links", "flows"):   
+                if oldtopo[name] != newtopo[name]:                 
+                    print(f"[twin] {name} changed")                           
             oldtopo = newtopo
 
 def main():
     oldtopo = fetch_state()
     mininet = build(oldtopo)
-    worker = None
+    stop = Event()
+    # A thread (not a Process) so the CLI sees the changes
+    worker = Thread(target=copy, args=(mininet, oldtopo, stop), daemon=True)    
     try:
         mininet.start()
-        worker = Process(
-            target=copy,
-            args=(mininet, oldtopo)
-        )
         worker.start()
         CLI(mininet)
     finally:
-        try:
-            if worker is not None and worker.pid is not None:
-                if worker.is_alive():
-                    worker.terminate()
-                worker.join(timeout=5)
-                if worker.is_alive():
-                    worker.kill()
-                    worker.join()
-        finally:
-            mininet.stop()
-        
+        stop.set()
+        if worker.is_alive():
+            worker.join()
+        mininet.stop()
+
 if __name__ == "__main__":
     main()
 

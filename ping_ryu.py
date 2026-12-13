@@ -74,6 +74,8 @@ def get_links(data):
 def get_hosts(data):
     hosts = {}
     for host in data:
+        if not host["ipv4"]:  # IP not known yet, or not a real host
+            continue
         hosts[host["mac"]] = {
             "ipv4": host["ipv4"],
             "ipv6": host["ipv6"],
@@ -168,7 +170,7 @@ def fetch_state() -> dict:
     except Exception as e:
         print("Fetching traffic: FAILED", e)
     save_state()
-    return state
+    return state.copy()
 
 
 if __name__ == "__main__":

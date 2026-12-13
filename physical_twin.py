@@ -49,4 +49,3 @@ net.stop()
 ## to run:
 ## terminal 1: ryu-manager --observe-links ryu.app.rest_topology ryu.app.simple_switch_13 ryu.app.ofctl_rest
 ## terminal 2: sudo python3 physical_twin.py
-## terminal 3: python3 ping_ryu.py

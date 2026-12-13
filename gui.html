@@ -6,32 +6,32 @@
 <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
 <style>
   body { margin: 0; font-family: sans-serif; display: flex; height: 100vh; }
-  .twin { flex: 1; display: flex; flex-direction: column; border-right: 1px solid #ccc; min-width: 0; }
+  .twin { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .twin + .twin { border-left: 1px solid #ccc; }
   h2 { margin: 8px 12px; }
-  .status { margin: 0 12px; color: #c00; font-size: 13px; min-height: 16px; }
-  .graph { height: 55vh; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
-  .flows { flex: 1; overflow: auto; padding: 0 12px; font-size: 12px; }
-  .flows h4 { margin: 10px 0 4px; }
-  .flows pre { margin: 0; white-space: pre-wrap; }
+  .status { margin: 0 12px; color: #c00; font-size: 13px; height: 16px; overflow: hidden; white-space: nowrap; }
+  .graph { flex: 1; min-height: 0; }
 </style>
 </head>
 <body>
 <div class="twin"><h2>Physical Twin</h2><div class="status" id="physical-status"></div>
-  <div class="graph" id="physical-graph"></div><div class="flows" id="physical-flows"></div></div>
+  <div class="graph" id="physical-graph"></div></div>
 <div class="twin"><h2>Digital Twin</h2><div class="status" id="digital-status"></div>
-  <div class="graph" id="digital-graph"></div><div class="flows" id="digital-flows"></div></div>
+  <div class="graph" id="digital-graph"></div></div>
 <script>
-// Both twins use the same IDs (dpid / mac), so the digital twin copies the physical twin's node positions.
-function makeTwin(name, physics) {
+function makeTwin(name) {
   const nodes = new vis.DataSet(), edges = new vis.DataSet();
-  const net = new vis.Network(document.getElementById(name + "-graph"), {nodes, edges},
-    {physics: physics ? {stabilization: false} : false, edges: {color: "#888", font: {size: 10}}});
-  return {name, nodes, edges, net};
+  const net = new vis.Network(document.getElementById(name + "-graph"), {nodes, edges}, {
+    physics: false,
+    interaction: {dragNodes: false, dragView: false, zoomView: false},
+    nodes: {font: {size: 18}},
+    edges: {color: "#888", font: {size: 12}, smooth: false},
+  });
+  return {name, nodes, edges, net, data: {switches: [], links: [], hosts: [], traffic: {}}};
 }
-const physical = makeTwin("physical", true);
-const digital = makeTwin("digital", false);
+const twins = [makeTwin("physical"), makeTwin("digital")];
+const knownLinks = new Map();  // kept while a link is down, so the drawing does not jump
 
-const sw = dpid => "s" + parseInt(dpid, 16);
 const rate = r => r < 1000 ? r.toFixed(0) + " B/s" : (r / 1000).toFixed(1) + " kB/s";
 const port = p => p.dpid + ":" + p.port_no;
 
@@ -41,47 +41,96 @@ function sync(set, items) {
   set.update(items);
 }
 
-function edge(id, from, to, r) {
-  return {id, from, to, label: rate(r), width: 1 + 2 * Math.log10(1 + r / 100)};
+// Ryu does not know host names, so 10.0.0.1 is shown as h1. Hosts without an IP are not real hosts.
+// The MAC is the same in both twins, so a name found in one twin is used in both.
+function getNames() {
+  const names = {};
+  for (const {data} of twins) {
+    for (const d of data.switches) names[d] = "s" + parseInt(d, 16);
+    for (const h of data.hosts) if (h.ipv4.length) names[h.mac] = "h" + h.ipv4[0].split(".")[3];
+  }
+  return names;
 }
 
-function show(twin, data, positions) {
-  document.getElementById(twin.name + "-status").textContent = data.error || "";
-  if (data.error) return;
-  const traffic = (dpid, port_no) => (data.traffic[dpid] || {})[port_no] || 0;
-
-  const nodes = data.switches.map(d => ({id: d, label: sw(d), shape: "box",
-    color: "#4a90d9", font: {color: "white"}}));
-  const edges = [];
-  for (const h of data.hosts) {
-    nodes.push({id: h.mac, label: h.ipv4[0] || h.mac, shape: "ellipse", color: "#f5a623"});
-    edges.push(edge("h" + h.mac, h.mac, h.port.dpid, traffic(h.port.dpid, h.port.port_no)));
-  }
-  const seen = new Set();
+function getLinks(data, names) {
+  const links = new Map();
+  for (const h of data.hosts) if (names[h.mac]) links.set(h.mac, {from: h.port.dpid, to: h.mac, port: h.port});
   for (const l of data.links) {
-    const id = [port(l.src), port(l.dst)].sort().join("|");
-    if (seen.has(id)) continue;
-    seen.add(id);
-    edges.push(edge(id, l.src.dpid, l.dst.dpid, traffic(l.src.dpid, l.src.port_no)));
+    const [a, b] = [l.src, l.dst].sort((x, y) => port(x) < port(y) ? -1 : 1);
+    links.set(port(a) + "|" + port(b), {from: a.dpid, to: b.dpid, port: a});
   }
-  if (positions) for (const n of nodes) Object.assign(n, positions[n.id]);
-  sync(twin.nodes, nodes);
-  sync(twin.edges, edges);
+  return links;
+}
 
-  const fmt = f => `prio=${f.priority} ` +
-    (Object.entries(f.match).map(([k, v]) => k + "=" + v).join(",") || "*") +
-    ` -> ${f.actions.join(",") || "drop"}   (${f.packet_count} pkts)`;
-  document.getElementById(twin.name + "-flows").innerHTML = Object.keys(data.flows).sort()
-    .map(d => `<h4>${sw(d)}</h4><pre>${data.flows[d].map(fmt).join("\n")}</pre>`).join("");
+// One tree layout, used by both twins: s1 on top, children below their parent.
+function getPositions(names) {
+  const order = (a, b) => names[b][0].localeCompare(names[a][0]) || names[a].slice(1) - names[b].slice(1);
+  const neighbours = {}, children = {}, positions = {}, seen = new Set();
+  for (const id in names) neighbours[id] = [];
+  for (const [id, l] of knownLinks) {
+    if (!names[l.from] || !names[l.to]) { knownLinks.delete(id); continue; }
+    neighbours[l.from].push(l.to);
+    neighbours[l.to].push(l.from);
+  }
+  let column = 0;
+  const place = (id, level) => {
+    const xs = children[id].map(c => place(c, level + 1));
+    const x = xs.length ? (xs[0] + xs[xs.length - 1]) / 2 : 110 * column++;
+    positions[id] = {x, y: 150 * level};
+    return x;
+  };
+  for (const root of Object.keys(names).sort(order)) {
+    if (seen.has(root)) continue;
+    seen.add(root);
+    const queue = [root];
+    for (const id of queue) {
+      children[id] = [...new Set(neighbours[id])].filter(n => !seen.has(n)).sort(order);
+      children[id].forEach(n => seen.add(n));
+      queue.push(...children[id]);
+    }
+    place(root, 0);
+  }
+  return positions;
+}
+
+function draw() {
+  const names = getNames();
+  const links = twins.map(t => getLinks(t.data, names));
+  for (const set of links) for (const [id, l] of set) knownLinks.set(id, l);
+  const positions = getPositions(names);
+
+  twins.forEach((t, i) => {
+    const prefix = t.name === "digital" ? "t" : "";  // ts1, th1: same names as "net" in the twin
+    const hosts = t.data.hosts.map(h => h.mac).filter(mac => names[mac]);
+    sync(t.nodes, [
+      ...t.data.switches.map(id => ({id, label: prefix + names[id], shape: "box", color: "#4a90d9",
+        font: {color: "white"}, ...positions[id]})),
+      ...hosts.map(id => ({id, label: prefix + names[id], shape: "ellipse", color: "#f5a623", ...positions[id]})),
+    ]);
+    sync(t.edges, [...links[i]].map(([id, l]) => {
+      const r = (t.data.traffic[l.port.dpid] || {})[l.port.port_no] || 0;
+      return {id, from: l.from, to: l.to, label: rate(r), width: 1 + 2 * Math.log10(1 + r / 100)};
+    }));
+  });
+
+  // Same zoom and centre in both, taken from the twin with most nodes
+  const [big, other] = twins[1].nodes.length > twins[0].nodes.length ? [twins[1], twins[0]] : twins;
+  big.net.fit();
+  other.net.moveTo({position: big.net.getViewPosition(), scale: big.net.getScale()});
 }
 
 async function poll() {
   try {
     const state = await (await fetch("/state")).json();
-    show(physical, state.physical);
-    show(digital, state.digital, physical.net.getPositions());
+    for (const t of twins) {
+      const data = state[t.name];
+      document.getElementById(t.name + "-status").textContent = data.error || "";
+      if (!data.error) t.data = data;
+    }
+    draw();
   } catch (e) {
-    document.getElementById("physical-status").textContent = "GUI server not reachable";
+    console.error(e);
+    document.getElementById("physical-status").textContent = "GUI error: " + e.message;
   }
   setTimeout(poll, 2000);
 }

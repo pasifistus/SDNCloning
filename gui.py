@@ -35,11 +35,9 @@ def fetch_twin(name, base):
             "switches": [s["dpid"] for s in switches],
             "links": get(f"{base}/v1.0/topology/links"),
             "hosts": get(f"{base}/v1.0/topology/hosts"),
-            "flows": {},
             "traffic": {},
         }
         for dpid in state["switches"]:
-            state["flows"][dpid] = get(f"{base}/stats/flow/{int(dpid, 16)}")[str(int(dpid, 16))]
             state["traffic"][dpid] = port_rates(name, base, dpid)
         return state
     except Exception as e:
