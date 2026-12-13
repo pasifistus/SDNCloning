@@ -22,6 +22,7 @@ dist/
 htmlcov/
 tests
 diff.py
+topologyMOD.py
 
 
 # Local editor and operating system files
